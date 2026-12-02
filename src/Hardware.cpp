@@ -1,3 +1,4 @@
+/*
 #include <Arduino.h>
 #include <U8g2lib.h>
 
@@ -11,9 +12,10 @@ void Hardware::PinSetup() {
 
     pinMode(MENU_PIN, INPUT_PULLUP);
     pinMode(MENU_SCROLL_PIN, INPUT);
-    pinMode(VSCALE_PIN, INPUT);
+    pinMode(VSCALE_PIN, INPUT_PULLUP);
 
     // initialising SPI's clock and CS pins
     digitalWrite(CS2_PIN, HIGH);
     digitalWrite(CLK2_PIN, LOW);
 }
+*/

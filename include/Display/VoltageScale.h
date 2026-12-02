@@ -1,3 +1,4 @@
+/*
 #pragma once
 
 #include "Display/Menu.h"
@@ -8,9 +9,16 @@ public:
     int lastButtonStateScale = HIGH;
     int triggeredButtonScale = 0;
 
-    const unsigned long debounceDelay = 10;
-    unsigned long lastDebounceTime = 0;
+    const unsigned long debounceDelayV = 10;
+    unsigned long lastDebounceTimeV = 0;
+
+    int divQuantity = 0;
+    int vPerDiv = 0;
+    double centreVoltage = 0;
+
+    int scaleSelectOpt = -1;
 
     void VScaleButton();
     void VScaleSettings(Menu &menuControls, VoltageGraph &display);
 };
+*/

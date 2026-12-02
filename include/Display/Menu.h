@@ -1,3 +1,4 @@
+/*
 #pragma once
 
 #include <Arduino.h>
@@ -15,6 +16,7 @@ public:
     int triggeredButtonMenu = 0;
     int activeMenu = 0;
     int voltagePage = 0;
+    int scalePageOpen = 0;
 
     static constexpr int selectPointX = 25;
     static constexpr int selectPointY = 18;
@@ -24,3 +26,4 @@ public:
     void MenuDisplay(VoltageGraph &display);
     void VoltageMode(VoltageGraph &display, ADC &adc);
 };
+*/

@@ -1,6 +1,8 @@
+/*
 #include "Hardware/Hardware.h"
 #include "Display/Menu.h"
 #include "Display/VoltageGraph.h"
+#include "Display/VoltageScale.h"
 #include "ADC/ADC.h"
 
 #include <U8g2lib.h>
@@ -54,7 +56,9 @@ void Menu::MenuDisplay(VoltageGraph &display) {
         }
 
         // Consume the button press AFTER processing it
+        
         triggeredButtonMenu = 0;
+        scalePageOpen = 0;
     }
 
     // Draw the menu whenever it is active
@@ -109,4 +113,5 @@ void Menu::VoltageMode(VoltageGraph &display, ADC &adc) {
     display.DisplayStats(adc.mappedValue, adc.valueADC);
     display.DrawGraph();
 }
+*/
 

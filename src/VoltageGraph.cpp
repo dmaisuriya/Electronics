@@ -1,3 +1,4 @@
+/*
 #include <U8g2lib.h>
 #include <cmath>
 
@@ -117,3 +118,4 @@ void VoltageGraph::DisplayStats(const int& mappedValue, const uint16_t& valueADC
   u8g2.setCursor(graphStartX - 45, graphStartY + 50);
   u8g2.printf("VOLT: %.2fV", dataBufferVoltage[0]*ADC_CONV);
 }
+*/

@@ -1,4 +1,3 @@
-/*
 #pragma once
 
 #include "Display/Menu.h"
@@ -19,6 +18,5 @@ public:
     int scaleSelectOpt = -1;
 
     void VScaleButton();
-    void VScaleSettings(Menu &menuControls, VoltageGraph &display);
+    void VScaleSettings(Menu &menuControls, GFXcanvas1 &canvas);
 };
-*/

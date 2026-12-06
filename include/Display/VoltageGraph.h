@@ -1,16 +1,16 @@
-/*
 #pragma once 
 
 #include <Arduino.h>
-#include <U8g2lib.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_ILI9341.h>
 
 class VoltageGraph {
 public:
-    int graphStartX = 45;
-    int graphStartY = 5;
+    int graphStartX = 100;
+    int graphStartY = 10;
 
-    int graphEndX = 125;
-    int graphEndY = 45;
+    int graphEndX = 300;
+    int graphEndY = 210;
 
     int lengthX = graphEndX - graphStartX;
     int lengthY = graphEndY - graphStartY;
@@ -20,10 +20,10 @@ public:
     double totalVoltage = 0;
     double squareTotalVoltage = 0;
 
-    int dataBufferPixel[80];
+    int dataBufferPixel[200];
     int counterY = -1;
     int counterX = -1;
-    uint16_t dataBufferVoltage[80];
+    uint16_t dataBufferVoltage[200];
 
     static constexpr double V_REF = 5.0;
     static constexpr double ADC_CONV = V_REF/4096;
@@ -34,14 +34,14 @@ public:
         int graphEndX,
         int graphEndY,
         int lengthX,
-        int lengthY
+        int lengthY,
+        GFXcanvas1 &canvas
     );
 
-    U8G2_SH1106_128X64_NONAME_F_4W_SW_SPI u8g2;
+    Adafruit_ILI9341 tft;
     VoltageGraph();
 
     void InitArray();
-    void DrawGraph();
-    void DisplayStats(const int& mappedValue, const uint16_t& valueADC);
+    void DrawGraph(GFXcanvas1 &canvas);
+    void DisplayStats(const int& mappedValue, const uint16_t& valueADC, GFXcanvas1 &canvas);
 };
-*/

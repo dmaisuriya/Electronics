@@ -26,7 +26,7 @@ void VoltageScale::VScaleButton() {
   lastButtonStateScale = reading;
 }
 
-void VoltageScale::VScaleSettings(Menu &menuControls, VoltageGraph &display) {
+void VoltageScale::VScaleSettings(Menu &menuControls, GFXcanvas1 &canvas) {
   if (triggeredButtonScale == 1 || menuControls.scalePageOpen == 1) {
     
     if (menuControls.triggeredButtonMenu == 1 && menuControls.voltagePage == 1) {
@@ -43,18 +43,18 @@ void VoltageScale::VScaleSettings(Menu &menuControls, VoltageGraph &display) {
 
       int potVal = analogRead(Hardware::MENU_SCROLL_PIN);
 
-      display.u8g2.clearBuffer();
-      display.u8g2.setCursor(35, 5);
-      display.u8g2.printf("VOLTAGE SCALER");
+      canvas.fillScreen(ILI9341_BLACK);
+      canvas.setCursor(35, 5);
+      canvas.printf("VOLTAGE SCALER");
 
-      display.u8g2.setCursor(20, 20);
-      display.u8g2.printf("Centre Voltage: %.2fV", centreVoltage);
+      canvas.setCursor(20, 20);
+      canvas.printf("Centre Voltage: %.2fV", centreVoltage);
 
-      display.u8g2.setCursor(20, 30);
-      display.u8g2.printf("Voltage per div: %dV/div", vPerDiv);
+      canvas.setCursor(20, 30);
+      canvas.printf("Voltage per div: %dV/div", vPerDiv);
 
-      display.u8g2.setCursor(20, 40);
-      display.u8g2.printf("No. of divs: %d", divQuantity);
+      canvas.setCursor(20, 40);
+      canvas.printf("No. of divs: %d", divQuantity);
       
       if (menuControls.scalePageOpen == 1 && triggeredButtonScale == 1) {
         scaleSelectOpt++;
@@ -67,16 +67,16 @@ void VoltageScale::VScaleSettings(Menu &menuControls, VoltageGraph &display) {
         triggeredButtonScale = 0;
       }
       if (scaleSelectOpt == 0) {
-        display.u8g2.drawCircle(17, 25, 1);
+        canvas.drawCircle(17, 25, 1, ILI9341_WHITE);
         centreVoltage = map(potVal, 0, 4095, 0, 500);
         centreVoltage /= 100;
       }
       else if (scaleSelectOpt == 1) {
-        display.u8g2.drawCircle(17, 40, 1);
+        canvas.drawCircle(17, 40, 1, ILI9341_WHITE);
         vPerDiv = map(potVal, 0, 4095, 0, 10);
       }
       else if (scaleSelectOpt == 2) {
-        display.u8g2.drawCircle(17, 55, 1);
+        canvas.drawCircle(17, 55, 1, ILI9341_WHITE);
         divQuantity = map(potVal, 0, 4095, 0, 5);
       }
     }

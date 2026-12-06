@@ -1,6 +1,6 @@
-/*
 #include <Arduino.h>
-#include <U8g2lib.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_ILI9341.h>
 
 #include "Display/VoltageGraph.h"
 #include "Hardware/Hardware.h"
@@ -14,6 +14,7 @@ Menu menuControls;
 ADC adc;
 VoltageScale vScale;
 VoltageGraph display;
+GFXcanvas1 canvas(320, 240);
 
 void setup(void) {
   Serial.begin(115200);
@@ -22,25 +23,45 @@ void setup(void) {
   display.InitArray(); // initialise the array that will store the data points for graphing voltage
 
   // start up the display
-  display.u8g2.begin();
-  display.u8g2.setFont(u8g2_font_04b_03_tr);
+  SPI.begin(
+      Hardware::CLK_PIN,
+      -1,
+      Hardware::MOSI_PIN,
+      Hardware::CS_PIN
+    );
+
+  display.tft.begin();
+  display.tft.setRotation(1);
+  canvas.fillScreen(ILI9341_BLACK);
+
+  canvas.setTextColor(ILI9341_WHITE);
+  canvas.setTextSize(1);
+  canvas.setTextWrap(false);
 }
+
+bool pinSetting = LOW;
+unsigned long t1 = 0;
 
 void loop(void) {
   menuControls.MenuButton(); // checks if the button for opening the menu is pressed
-  menuControls.MenuDisplay(display); // displays the menu if the button is pressed
+  menuControls.MenuDisplay(display, canvas); // displays the menu if the button is pressed
+
+  if (millis() - t1 >= 1000) {
+    t1 = millis();
+    pinSetting = !pinSetting;
+    digitalWrite(Hardware::TEST_PIN, pinSetting);
+  }
 
   if (menuControls.voltagePage == 1) { 
-    menuControls.VoltageMode(display, adc); // if voltage page is requested to show, it displays it
+    menuControls.VoltageMode(display, adc, canvas); // if voltage page is requested to show, it displays it
   }
   
-  vScale.VScaleButton();
-  vScale.VScaleSettings(menuControls, display);
+  //vScale.VScaleButton();
+  //vScale.VScaleSettings(menuControls, canvas);
 
-  display.u8g2.sendBuffer(); // sends buffer to OLED and actually displays whatever is prompted
-
+  display.tft.drawBitmap(0, 0, canvas.getBuffer(), canvas.width(), canvas.height(), ILI9341_WHITE, ILI9341_BLACK);
 }
-*/
+
 
 // BELOW is the rotary encoder test code
 
@@ -105,66 +126,3 @@ void loop() {
   
 }
 */
-
-#include <Arduino.h>
-#include <SPI.h>
-#include <Adafruit_GFX.h>
-#include <Adafruit_ILI9341.h>
-#include "Hardware/Hardware.h"
-
-// Hardware SPI constructor:
-// CS, DC, RESET
-Adafruit_ILI9341 tft(
-    Hardware::CS_PIN,
-    Hardware::DC_PIN,
-    Hardware::RES_PIN
-);
-
-void setup()
-{
-    Serial.begin(115200);
-
-    Serial.println("Starting TFT test");
-
-    // Configure ESP32 hardware SPI with your pins:
-    // SCLK, MISO, MOSI, SS
-    SPI.begin(
-        Hardware::CLK_PIN,
-        -1,
-        Hardware::SDA_PIN,
-        Hardware::CS_PIN
-    );
-
-    tft.begin();
-
-    Serial.println("TFT initialized");
-
-    tft.setRotation(1);
-
-    tft.fillScreen(ILI9341_RED);
-    delay(1000);
-
-    tft.fillScreen(ILI9341_GREEN);
-    delay(1000);
-
-    tft.fillScreen(ILI9341_BLUE);
-    delay(1000);
-
-    tft.fillScreen(ILI9341_BLACK);
-
-    tft.setTextColor(ILI9341_WHITE);
-    tft.setTextSize(2);
-    tft.setCursor(10, 10);
-    tft.println("TFT WORKING!");
-
-    tft.drawRect(10, 50, 100, 60, ILI9341_RED);
-    tft.fillRect(130, 50, 80, 60, ILI9341_GREEN);
-    tft.drawLine(10, 130, 230, 130, ILI9341_YELLOW);
-    tft.drawCircle(160, 190, 30, ILI9341_CYAN);
-
-    Serial.println("Graphics test complete");
-}
-
-void loop()
-{
-}

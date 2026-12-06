@@ -1,5 +1,5 @@
-/*
-#include <U8g2lib.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_ILI9341.h>
 #include <cmath>
 
 #include "Hardware/Hardware.h"
@@ -9,18 +9,15 @@
 
 
 VoltageGraph::VoltageGraph()
-  : u8g2 (
-    U8G2_R0, 
-    Hardware::CLK_PIN, 
-    Hardware::SDA_PIN, 
-    Hardware::CS_PIN, 
-    Hardware::DC_PIN, 
+  : tft (
+    Hardware::CS_PIN,
+    Hardware::DC_PIN,
     Hardware::RES_PIN
     )
 {}
 
 // function to initialise an empty graph on the display
-void VoltageGraph::InitGraph(int graphStartX, int graphStartY, int graphEndX, int graphEndY, int lengthX, int lengthY) {
+void VoltageGraph::InitGraph(int graphStartX, int graphStartY, int graphEndX, int graphEndY, int lengthX, int lengthY, GFXcanvas1 &canvas) {
   counterY = -1;
   counterX = -1;
 
@@ -31,15 +28,15 @@ void VoltageGraph::InitGraph(int graphStartX, int graphStartY, int graphEndX, in
   int stepX = lengthX/incrementX;
 
   // drawing the x and y axis lines
-  u8g2.drawVLine(graphStartX,graphStartY,lengthY);
-  u8g2.drawHLine(graphStartX+1,graphEndY,lengthX);
+  canvas.drawFastVLine(graphStartX,graphStartY,lengthY, ILI9341_WHITE);
+  canvas.drawFastHLine(graphStartX+1,graphEndY,lengthX, ILI9341_WHITE);
 
   // drawing the incremented scale lines on the y axis
   for (int i = graphStartY; i <= graphEndY; i += stepY) {
-    u8g2.drawLine(graphStartX-1, i, graphStartX-3, i);
+    canvas.drawLine(graphStartX-1, i, graphStartX-3, i, ILI9341_WHITE);
     for (int j = graphStartX; j <= graphEndX; j++) {
       if (j % 2 == 0) {
-        u8g2.drawPixel(j, i);
+        canvas.drawPixel(j, i, ILI9341_WHITE);
       }
     }
     counterY++;
@@ -47,10 +44,10 @@ void VoltageGraph::InitGraph(int graphStartX, int graphStartY, int graphEndX, in
 
   // drawing the incremented scale lines on the x axis
   for (int i = graphStartX; i <= graphEndX; i += stepX) {
-    u8g2.drawLine(i, graphEndY+1, i, graphEndY+3);
+    canvas.drawLine(i, graphEndY+1, i, graphEndY+3, ILI9341_WHITE);
     for (int j = graphEndY; j >= graphStartY; j--) {
       if (j % 2 == 0) {
-        u8g2.drawPixel(i, j);
+        canvas.drawPixel(i, j, ILI9341_WHITE);
       }
     }
     counterX++;
@@ -65,14 +62,14 @@ void VoltageGraph::InitArray() {
   }
 }
 
-void VoltageGraph::DrawGraph() {
+void VoltageGraph::DrawGraph(GFXcanvas1 &canvas) {
   // go through all 80 pixels on the x-axis and connect adjacent points together to display a proper line graph
   for (int i = 0; i < lengthX-1; i++) {
-    u8g2.drawLine(i + graphStartX, dataBufferPixel[i], i + graphStartX + 1, dataBufferPixel[i+1]);
+    canvas.drawLine(i + graphStartX, dataBufferPixel[i], i + graphStartX + 1, dataBufferPixel[i+1], ILI9341_WHITE);
   }
 }
 
-void VoltageGraph::DisplayStats(const int& mappedValue, const uint16_t& valueADC) {
+void VoltageGraph::DisplayStats(const int& mappedValue, const uint16_t& valueADC, GFXcanvas1 &canvas) {
 
   maxVoltage = dataBufferVoltage[0];
   minVoltage = dataBufferVoltage[0];
@@ -100,22 +97,21 @@ void VoltageGraph::DisplayStats(const int& mappedValue, const uint16_t& valueADC
     squareTotalVoltage += dataBufferVoltage[i]*dataBufferVoltage[i];
   }
 
-  u8g2.setCursor(graphStartX, graphEndY + 15);
-  u8g2.printf("%.2fV/div Y-Axis", V_REF/counterY);
+  canvas.setCursor(graphStartX, graphEndY + 15);
+  canvas.printf("%.2fV/div Y-Axis", V_REF/counterY);
 
-  u8g2.setCursor(graphStartX - 45, graphStartY + 10);
-  u8g2.printf("MAX: %.2fV", maxVoltage*ADC_CONV);
+  canvas.setCursor(graphStartX - 70, graphStartY + 10);
+  canvas.printf("MAX: %.2fV", maxVoltage*ADC_CONV);
 
-  u8g2.setCursor(graphStartX - 45, graphStartY + 20);
-  u8g2.printf("MIN: %.2fV", minVoltage*ADC_CONV);
+  canvas.setCursor(graphStartX - 70, graphStartY + 20);
+  canvas.printf("MIN: %.2fV", minVoltage*ADC_CONV);
 
-  u8g2.setCursor(graphStartX - 45, graphStartY + 30);
-  u8g2.printf("AVG: %.2fV", (totalVoltage/80)*ADC_CONV);
+  canvas.setCursor(graphStartX - 70, graphStartY + 30);
+  canvas.printf("AVG: %.2fV", (totalVoltage/80)*ADC_CONV);
 
-  u8g2.setCursor(graphStartX - 45, graphStartY + 40);
-  u8g2.printf("RMS: %.2fV", sqrt(squareTotalVoltage/80)*ADC_CONV);
+  canvas.setCursor(graphStartX - 70, graphStartY + 40);
+  canvas.printf("RMS: %.2fV", sqrt(squareTotalVoltage/80)*ADC_CONV);
 
-  u8g2.setCursor(graphStartX - 45, graphStartY + 50);
-  u8g2.printf("VOLT: %.2fV", dataBufferVoltage[0]*ADC_CONV);
+  canvas.setCursor(graphStartX - 70, graphStartY + 50);
+  canvas.printf("VOLT: %.2fV", dataBufferVoltage[0]*ADC_CONV);
 }
-*/

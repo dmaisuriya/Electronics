@@ -1,12 +1,11 @@
-/*
 #include "Hardware/Hardware.h"
 #include "Display/Menu.h"
 #include "Display/VoltageGraph.h"
 #include "Display/VoltageScale.h"
 #include "ADC/ADC.h"
 
-#include <U8g2lib.h>
-
+#include <Adafruit_GFX.h>
+#include <Adafruit_ILI9341.h>
 #include <Arduino.h>
 
 void Menu::MenuButton() {
@@ -34,7 +33,7 @@ void Menu::MenuButton() {
     lastButtonStateMenu = reading;
 }
 
-void Menu::MenuDisplay(VoltageGraph &display) {
+void Menu::MenuDisplay(VoltageGraph &display, GFXcanvas1 &canvas) {
     int potVal = analogRead(Hardware::MENU_SCROLL_PIN);
 
     if (triggeredButtonMenu == 1) {
@@ -63,40 +62,40 @@ void Menu::MenuDisplay(VoltageGraph &display) {
 
     // Draw the menu whenever it is active
     if (activeMenu == 1) {
-        display.u8g2.clearBuffer();
+        canvas.fillScreen(ILI9341_BLACK);
 
-        display.u8g2.setCursor(40, 5);
-        display.u8g2.print("MODE SELECT:");
+        canvas.setCursor(40, 5);
+        canvas.print("MODE SELECT:");
 
-        display.u8g2.setCursor(30, 20);
-        display.u8g2.print("Voltage Display");
+        canvas.setCursor(30, 20);
+        canvas.print("Voltage Display");
 
-        display.u8g2.setCursor(30, 30);
-        display.u8g2.print("Current Display");
+        canvas.setCursor(30, 30);
+        canvas.print("Current Display");
 
-        display.u8g2.setCursor(30, 40);
-        display.u8g2.print("Capacitance Measure");
+        canvas.setCursor(30, 40);
+        canvas.print("Capacitance Measure");
 
-        display.u8g2.setCursor(30, 50);
-        display.u8g2.print("Resistance Measure");
+        canvas.setCursor(30, 50);
+        canvas.print("Resistance Measure");
 
         if (potVal <= 1000) {
-            display.u8g2.drawCircle(selectPointX, selectPointY, selectPointR, U8G2_DRAW_ALL);
+            canvas.drawCircle(selectPointX, selectPointY, selectPointR, ILI9341_WHITE);
         }
         else if (potVal > 1000 && potVal <= 2000) {
-            display.u8g2.drawCircle(selectPointX, selectPointY + 10, selectPointR, U8G2_DRAW_ALL);
+            canvas.drawCircle(selectPointX, selectPointY + 10, selectPointR, ILI9341_WHITE);
         }
         else if (potVal > 2000 && potVal <= 3000) {
-            display.u8g2.drawCircle(selectPointX, selectPointY + 20, selectPointR, U8G2_DRAW_ALL);
+            canvas.drawCircle(selectPointX, selectPointY + 20, selectPointR, ILI9341_WHITE);
         }
         else if (potVal > 3000) {
-            display.u8g2.drawCircle(selectPointX, selectPointY + 30, selectPointR, U8G2_DRAW_ALL);
+            canvas.drawCircle(selectPointX, selectPointY + 30, selectPointR, ILI9341_WHITE);
         }
     }
 }
 
-void Menu::VoltageMode(VoltageGraph &display, ADC &adc) {
-    display.u8g2.clearBuffer();
+void Menu::VoltageMode(VoltageGraph &display, ADC &adc, GFXcanvas1 &canvas) {
+    canvas.fillScreen(ILI9341_BLACK);
 
     adc.MapADCtoGraph(display.graphEndY, display.graphStartY);
   
@@ -107,11 +106,12 @@ void Menu::VoltageMode(VoltageGraph &display, ADC &adc) {
       display.graphEndX, 
       display.graphEndY, 
       display.lengthX, 
-      display.lengthY
+      display.lengthY,
+      canvas
     );
 
-    display.DisplayStats(adc.mappedValue, adc.valueADC);
-    display.DrawGraph();
+    display.DisplayStats(adc.mappedValue, adc.valueADC, canvas);
+    display.DrawGraph(canvas);
 }
-*/
+
 

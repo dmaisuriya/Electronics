@@ -1,4 +1,3 @@
-/*
 #pragma once
 
 #include <Arduino.h>
@@ -23,7 +22,6 @@ public:
     static constexpr int selectPointR = 1;
 
     void MenuButton();
-    void MenuDisplay(VoltageGraph &display);
-    void VoltageMode(VoltageGraph &display, ADC &adc);
+    void MenuDisplay(VoltageGraph &display, GFXcanvas1 &canvas);
+    void VoltageMode(VoltageGraph &display, ADC &adc, GFXcanvas1 &canvas);
 };
-*/

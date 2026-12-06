@@ -27,7 +27,7 @@ uint16_t ADC::ReadADC(void) {
     // After falling edge 3, B11 is available
     if (clock >= 3)
     {
-      int bit = digitalRead(Hardware::DOUT_PIN);
+      int bit = digitalRead(Hardware::MISO_PIN);
 
       valueADC = (valueADC << 1) | bit;
     }
